@@ -24,7 +24,7 @@ import com.lesson.memo.model.Priority; // ← 追加
 import com.lesson.memo.repository.MemoRepository;
 
 @Controller
-@RequestMapping("/memo")
+@RequestMapping("/memos")
 public class MemoController {
 
 	@Autowired
@@ -54,10 +54,10 @@ public class MemoController {
 		}
 
 		memo.setCreatedAt(LocalDateTime.now());
-		memo.setUpdatedAt(LocalDateTime.now());
-		memoRepository.save(memo);
-		return "redirect:/memo";
-	}
+        memo.setUpdatedAt(LocalDateTime.now());
+        memoRepository.save(memo);
+        return "redirect:/memos";
+    }
 
 	@GetMapping("/detail/{id}")
 	public String showDetail(@PathVariable Long id, Model model,
@@ -105,22 +105,22 @@ public class MemoController {
 			return "not-found"; // エラー画面表示
 		}
 
-		Memo memoToUpdate = opt.get();
+		 Memo memoToUpdate = opt.get();
 
-		if (result.hasErrors()) {
-			redirectAttributes.addFlashAttribute("org.springframework.validation.BindingResult.memo", result);
-			redirectAttributes.addFlashAttribute("memo", memo);
-			return "redirect:/memo/edit/" + id; // editにリダイレクト
-		}
+	        if (result.hasErrors()) {
+	            redirectAttributes.addFlashAttribute("org.springframework.validation.BindingResult.memo", result);
+	            redirectAttributes.addFlashAttribute("memo", memo);
+	            return "redirect:/memos/edit/" + id; // editにリダイレクト
+	        }
 
-		memoToUpdate.setTitle(memo.getTitle());
-		memoToUpdate.setContent(memo.getContent());
-		memoToUpdate.setPriority(memo.getPriority());   // ← 追加
-		memoToUpdate.setUpdatedAt(LocalDateTime.now());
-		memoRepository.save(memoToUpdate);
+	        memoToUpdate.setTitle(memo.getTitle());
+	        memoToUpdate.setContent(memo.getContent());
+	        memoToUpdate.setPriority(memo.getPriority()); // ← 追加
+	        memoToUpdate.setUpdatedAt(LocalDateTime.now());
+	        memoRepository.save(memoToUpdate);
 
-		return "redirect:/memo/detail/" + id;
-	}
+	        return "redirect:/memos/detail/" + id;
+	    }
 
 	@GetMapping("/delete/{id}")
 	public String delete(@PathVariable Long id,
@@ -132,6 +132,7 @@ public class MemoController {
 			return "not-found";
 		}
 
-		return "redirect:/memo";
+		return "redirect:/memos";
 	}
+
 }
